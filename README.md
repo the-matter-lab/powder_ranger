@@ -1,5 +1,9 @@
 # Powder Ranger
 
+<p align="center">
+  <img src="docs/Powder_Ranger_continuous_flow.png" alt="Cartoon of a character in a green suit holding a screw dosing head that pours powder into a vial on a balance labelled POWDER RANGER" width="600">
+</p>
+
 Gravimetric powder dosing into well plates. A CNC gantry carries an
 Arduino-driven dosing head over the plate, and a Sartorius balance under the
 plate measures what each well receives, so the head keeps dispensing until

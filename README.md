@@ -1,7 +1,8 @@
 # Powder Ranger
 
 <p align="center">
-  <img src="docs/Powder_Ranger_continuous_flow.png" alt="Cartoon of a character in a green suit holding a screw dosing head that pours powder into a vial on a balance labelled POWDER RANGER" width="600">
+  <img src="docs/Powder_Ranger_continuous_flow.png" alt="Cartoon of a character in a green suit holding a screw dosing head that pours powder into a vial on a balance labelled POWDER RANGER" height="280">
+  <img src="docs/dosing.gif" alt="The Powder Ranger dosing powder into vials while the balance display shows the dispensed mass" height="280">
 </p>
 
 Gravimetric powder dosing into well plates. A CNC gantry carries an
@@ -55,8 +56,7 @@ If you get a permission error opening a serial port, add your user to the
 ## Flashing the dosing head firmware
 
 `arduino_firmware/dosing_head.hex` is built for the ATmega328P on an Arduino
-Uno. It is a full copy of a programmed chip, including the Uno's bootloader;
-the source code of the sketch is not in this repository. To flash it over USB
+Uno. To flash it over USB
 with `avrdude` (`sudo apt install avrdude`):
 
 ```bash
@@ -90,9 +90,7 @@ arduino: /dev/serial/by-id/usb-Arduino__www.arduino.cc__0043_...-if00
 A device that can't be identified is written as `null`. Fill it in by hand;
 `python -m powder_ranger.ports --list` shows every serial device with its
 USB IDs. An Arduino clone with a CH340 USB chip has the same vendor ID as the
-CNC, so the two can't be told apart automatically and both are left `null`.
 
-`ports.yaml` is specific to each machine and is ignored by git. Both scripts
 also accept `--cnc-port`, `--balance-port` and `--arduino-port`, which take
 precedence over the file.
 

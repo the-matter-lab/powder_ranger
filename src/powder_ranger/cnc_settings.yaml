@@ -1,0 +1,39 @@
+machines:
+  Genmitsu 3018-PROVer V2:
+    simulator:
+      min_x: 0
+      max_x: 200
+      min_y: 0
+      max_y: 100
+      figure_size: [10, 5]
+    controller:
+      baud_rate: 115200
+      x_low_bound: -140
+      x_high_bound: 140
+      y_low_bound: 0
+      y_high_bound: 120
+      z_low_bound: -38
+      z_high_bound: 0
+      x_offset: 35
+      y_offset: 25
+  Genmitsu 4040 PRO:
+      simulator:
+        min_x: 0
+        max_x: 200
+        min_y: 0
+        max_y: 100
+        figure_size: [10, 5]
+      controller:
+        baud_rate: 115200
+        x_low_bound: 0
+        x_high_bound: 435
+        # Y is negative since $23=1: Y homes at the far gantry side and counts down.
+        y_low_bound: -400
+        y_high_bound: 0
+        z_low_bound: -75
+        z_high_bound: 0
+        x_offset: 0
+        y_offset: 0
+        # $23 mask: bit0=X, bit1=Y, bit2=Z. 1 = invert X only so Y homes
+        # the opposite gantry side from the factory $23=3 (X+Y invert).
+        homing_dir_invert: 1

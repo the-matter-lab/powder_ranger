@@ -1,0 +1,28 @@
+# Well plate geometry for wellplate_dosing.py and doser_calibration.py
+#
+# well_dx / well_dy are the WELL spacings (mm), measured on the plate itself,
+#   not CNC axes. The plate module is mounted orthogonal to the CNC, so:
+#     number step (A1 -> A2) moves CNC X by -well_dx (Y unchanged)
+#     letter step (A1 -> B1) moves CNC Y by +well_dy (X unchanged)
+# A1_CNC_x / A1_CNC_y are the CNC coordinates (mm) of well A1, read off the
+#   CNC interface with the dosing head centred over A1.
+# pre_dose_height / dosing_height are CNC Z values (mm, negative = down):
+#   pre_dose_height is where the head moves between wells and waits during tare,
+#   dosing_height is where it dispenses. dosing_height must be <= pre_dose_height.
+
+well_dx: 20
+well_dy: 20
+A1_CNC_x: 289
+A1_CNC_y: -164
+pre_dose_height: -50
+dosing_height: -60
+
+# for single-vial calibration
+# CNC x and y calculated from well positions. You can hard code this
+
+# well_dx: 0
+# well_dy: 0
+# A1_CNC_x: 179
+# A1_CNC_y: -94
+# pre_dose_height: -45
+# dosing_height: -45

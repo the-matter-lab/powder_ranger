@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools >= 61.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "powder_ranger"
+version = "0.7.0"
+description='Precision weighing and dosing system for microplate automation on Raspberry Pi'
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Yang Cao", email = "yangcyril.cao@utoronto.ca"}
+]
+dependencies = [
+    "pyserial==3.5",
+    "matplotlib==3.10.0",
+    "PyYAML==6.0.2",
+    "matterlab_balances==1.0.6",
+    "matterlab_serial_device==1.0.4"  # used by matterlab_balances; pinned to the tested version
+]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "License :: MIT",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development",
+]
+
+[project.optional-dependencies]
+# Development on non-Raspberry Pi platforms
+dev = [
+    "pytest",
+    "black",
+    "flake8"
+]
+
+[tool.setuptools.package-dir]
+powder_ranger = 'src/powder_ranger'
